@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "title": "dsh-codex-notify",
+  "plugins": [
+    {
+      "name": "dsh-codex-notify",
+      "title": "Codex-style Windows desktop notifications",
+      "description": "Codex-style Windows toasts for DeepSeek Harness: shows the reply text when a task finishes, fails, needs confirmation, or asks a question. Windows only.",
+      "author": "mj789167",
+      "homepage": "https://github.com/mj789167/dsh-codex-notify#readme",
+      "repository": { "url": "https://github.com/mj789167/dsh-codex-notify" },
+      "metadata": { "keywords": ["dsh", "dsh-plugin", "deepseek-harness", "notification", "codex", "toast"] },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1797199793,
+          "engines": { "dsh": "^0.3.0-rc.1" },
+          "source": {
+            "type": "git",
+            "url": "https://github.com/mj789167/dsh-codex-notify",
+            "commit": "c01b7f820c714b8c236a859a545ff5426e75a90f"
+          }
+        }
+      ]
+    }
+  ]
+}
