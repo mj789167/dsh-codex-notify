@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-codex-notify",
+    "description": "A Codex-style desktop notification plugin: a Windows notification with sound when a task finishes, fails, waits for your confirmation, or asks a question. Settings 鈫?General 鈫?Notifications has a foreground-notification switch and a test button."
+  }
+}
