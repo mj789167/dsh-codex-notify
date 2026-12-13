@@ -1,11 +1,17 @@
 {
   "format": 1,
-  "title": "dsh-codex-notify",
+  "title": { "en": "dsh-codex-notify", "zh": "dsh-codex-notify" },
   "plugins": [
     {
       "name": "dsh-codex-notify",
-      "title": "Codex-style Windows desktop notifications",
-      "description": "Codex-style Windows toasts for DeepSeek Harness: shows the reply text when a task finishes, fails, needs confirmation, or asks a question. Windows only.",
+      "title": {
+        "en": "Codex-style Windows desktop notifications",
+        "zh": "类似 Codex 的 Windows 桌面通知"
+      },
+      "description": {
+        "en": "Codex-style Windows toasts for DeepSeek Harness: shows the reply text when a task finishes, fails, needs confirmation, or asks a question. Windows only.",
+        "zh": "类似 Codex 的 Windows 桌面提醒插件：任务完成、出错、等待你确认或向你提问时弹出系统通知并显示回复正文。仅支持 Windows。"
+      },
       "author": "mj789167",
       "homepage": "https://github.com/mj789167/dsh-codex-notify#readme",
       "repository": { "url": "https://github.com/mj789167/dsh-codex-notify" },
