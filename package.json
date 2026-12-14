@@ -1,6 +1,6 @@
 {
   "name": "dsh-codex-notify",
-  "version": "1.0.0",
+  "version": "1.2.2",
   "type": "module",
   "description": "Codex-style Windows desktop notifications for DeepSeek Harness: a toast and sound when a task finishes, fails, needs confirmation, or asks a question (showing the reply text), plus a foreground-notification switch.",
   "author": "mj789167",
