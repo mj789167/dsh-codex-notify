@@ -119,10 +119,33 @@ function announce(title, body) {
   })
 }
 
+// Register the AppUserModelId and initialize the toast notifier at Host startup
+// (without showing a banner), so the first real notification after a restart is
+// not the one Windows swallows while the notification platform warms up.
+function primeToast() {
+  try {
+    if (!fs.existsSync(SCRIPT)) return
+    const child = execFile(POWERSHELL, [
+      '-NoLogo',
+      '-NoProfile',
+      '-NonInteractive',
+      '-ExecutionPolicy', 'Bypass',
+      '-WindowStyle', 'Hidden',
+      '-File', SCRIPT,
+      '-Title', 'DeepSeek Harness',
+      '-Body', '通知已就绪',
+      '-AppId', APP_ID,
+      '-Test',
+    ], { windowsHide: true, timeout: 15000 }, () => {})
+    child.on('error', () => {})
+  } catch { /* priming is best effort */ }
+}
+
 export const name = 'dsh-codex-notify'
 export const inject = ['webServer', 'connection', 'sessionTitle']
 
 export function apply(ctx) {
+  primeToast()
   const presence = {
     at: 0,
     visible: false,
@@ -210,13 +233,18 @@ export function apply(ctx) {
     try {
       const session = request?.agent?.session
       const id = String(session?.id ?? request?.agent?.id ?? '')
-      if (session?.header?.origin !== 'subagent' && (!id || !suppressed(id))) {
-        const questions = Array.isArray(request?.questions) ? request.questions : []
+      const questions = Array.isArray(request?.questions) ? request.questions : []
+      // Security-sensitive approvals (e.g. CUA "allow control of keyboard/mouse")
+      // arrive as user-questions with intent.kind==='approval'. Always notify for
+      // those, even when the foreground-notification switch would suppress it.
+      const isApproval = questions.some((q) => q && (q.id === 'cua-system-input' || q?.intent?.kind === 'approval'))
+      if (session?.header?.origin !== 'subagent' && (isApproval || !id || !suppressed(id))) {
         const label = clean(questions[0]?.header || questions[0]?.question, 120)
+        const verb = isApproval ? '等待你确认' : '等待你回答'
         const body = label
-          ? (questions.length > 1 ? `等待你回答（共 ${questions.length} 个问题）：${label}` : `等待你回答：${label}`)
-          : '有提问等待你回答'
-        announce(session ? sessionLabel(session) : APP_NAME, body)
+          ? (questions.length > 1 ? `${verb}（共 ${questions.length} 个问题）：${label}` : `${verb}：${label}`)
+          : (isApproval ? '有操作等待你确认' : '有提问等待你回答')
+        announce(session ? labelOf(session) : APP_NAME, body)
       }
     } catch { /* never interfere with the question waterfall */ }
     return typeof next === 'function' ? next() : undefined
